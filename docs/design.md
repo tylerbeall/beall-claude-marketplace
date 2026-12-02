@@ -13,7 +13,8 @@
    e. Refactor scan of touched code vs standards → user accepts/declines each item
    f. Decisions Summary (Naming Decisions, Refactor Scope)
 3. You: /to-spec, then /to-tickets   (one spec, possibly several tickets)
-4. /build-this <ticket path>   (one ticket, current branch, no worktrees)
+4. /build-this <ticket path or reference | one-off request>   (one ticket, current branch, no worktrees)
+   0. Mode: ticket from .scratch/<feature>/, or one-off → confirmed requirements written to .scratch/one-off/
    a. Builder PLAN: read ticket/spec/code; stop on conflict or gap; write the plan file
    b. Builder IMPLEMENT ‖ test-builder writes scenario tests from ticket + plan
    c. Targeted tests per touched module; builder fixes (ticket decides who is right)
@@ -28,6 +29,7 @@
 - **Standards win over repo patterns** for code added or rewritten. Untouched code changes only when the ticket's Refactor Scope says so; otherwise reviewers note it as advisory.
 - **Discovery is where the human decides**: design, names, and refactor scope are settled before building, so the builder never guesses.
 - **Stops**: a conflict between ticket and code, a decision the spec doesn't settle, work outside scope, an unsettleable test disagreement, or blocking findings after round 3. The ticket is never edited; after a stop is resolved, `/build-this` asks whether to update it.
+- **One-off requests become ticket files**: `/build-this` writes the request and its user-confirmed requirements to `.scratch/one-off/`, so agents and reviewers work from a file either way. A one-off has no spec and no Refactor Scope. A ticket reference that doesn't resolve is a stop, never a silent fallback to one-off.
 - **Separation**: the builder edits functional code only, the test-builder edits tests only. Unreachable branches go from test-builder to builder, who decides on `# pragma: no cover` or escalates.
 - **Agents load standards at startup** through the `skills:` frontmatter, so they never depend on remembering to load them. A SessionStart hook reminds ad hoc sessions.
 - **No worktrees or parallel tickets**: migrations make parallel tickets in one backend risky. One ticket per `/build-this`.

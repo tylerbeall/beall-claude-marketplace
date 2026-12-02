@@ -1,15 +1,32 @@
 ---
 name: build-this
-description: Build one ticket on the current branch through builder, test-builder, and review stages, leaving the work uncommitted.
+description: Build one ticket, or a one-off request, on the current branch through builder, test-builder, and review stages, leaving the work uncommitted.
 disable-model-invocation: true
-argument-hint: <path to ticket file>
+argument-hint: <ticket path or reference | one-off request>
 ---
 
 # Build this
 
-Build the ticket below on the current branch. You are the **orchestrator**: you dispatch the vault agents, run tests, relay questions to the user, and never write functional or test code yourself.
+Build the request below on the current branch. You are the **orchestrator**: you dispatch the vault agents, run tests, relay questions to the user, and never write functional or test code yourself.
 
-Ticket: $ARGUMENTS
+Request: $ARGUMENTS
+
+## 0. Mode
+
+Decide which mode the request is before anything else:
+
+- **Ticket mode**: the request points at a ticket written by `/to-tickets`: a path to a file under `.scratch/`, or a reference that resolves to one (a feature name, a ticket number or title, "the next ticket for <feature>"). Resolve references by listing `.scratch/*/` ticket files.
+- **One-off mode**: the request describes the work itself and names no ticket.
+
+If the request reads like a ticket reference but resolves to no file or to several, stop and list the candidates. If it is unclear which mode is meant, ask. Never fall back to one-off mode silently because a ticket could not be found.
+
+In one-off mode, turn the request into a ticket so every later step works from a file:
+
+1. Draft it: a one-line title, the request verbatim under **Request**, and the requirements it implies as a numbered list under **Requirements**. Add nothing the request does not ask for. There is no Refactor Scope: code outside the request stays untouched.
+2. Show the draft and ask the user to confirm or correct the requirements. Reviewers check the change against this list, so it is the contract.
+3. Write it to `.scratch/one-off/<yyyy-mm-dd>-<slug>.md`.
+
+From here on, "the ticket" means this file. There is **no spec**: wherever a step passes the spec path, pass "spec: none (one-off request; the ticket is the only source of requirements)". At a stop, update the one-off ticket with the answer without asking.
 
 ## Stops
 
@@ -24,11 +41,11 @@ At a stop, present the problem, what the ticket says, what the code shows, and t
 
 ## 1. Preflight
 
-- The ticket file exists. Its spec is `spec.md` in the ticket's feature directory (`.scratch/<feature>/`); read both.
+- The ticket file exists. In ticket mode, its spec is `spec.md` in the ticket's feature directory (`.scratch/<feature>/`); read both.
 - The **base** is the merge-base with `main` (`git merge-base main HEAD`).
 - Note any uncommitted changes already present (`git status --porcelain`) so they are not mistaken for this run's work; ask the user before proceeding if there are any.
 - The **test commands** come from the project's `CLAUDE.md`: a **targeted** command that runs one module's tests (such as `bin/test apps/<module>`), and the **full** command with coverage. Stop if either is unclear.
-- The **plan path** is `.scratch/<feature>/build/<ticket-file-stem>-plan.md`.
+- The **plan path** is `.scratch/<feature>/build/<ticket-file-stem>-plan.md` (one-off mode: `.scratch/one-off/build/<ticket-file-stem>-plan.md`).
 
 ## 2. Plan
 
