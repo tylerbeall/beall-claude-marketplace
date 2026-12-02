@@ -13,19 +13,24 @@ A note states **what** the code does, in the present tense, in one or two senten
 
 - **Docstrings** on classes and non-trivial functions: a one-line summary, plus a sentence of essential behaviour when the summary is not enough.
 - **Step comments** in main functions (see `python-functions`): one conceptual line per step.
-- **Inline comments** only where a line's behaviour is non-obvious from the code itself.
+- **Inline comments** only where a line's behaviour is non-obvious from the code itself, including a short *why* for a constraint the code cannot show (a library default, an external format's quirk).
 - **Endpoint docstrings** additionally list response codes and parameters (see `django-endpoints`). This is the only place notes describe inputs and outputs.
 
 ## What makes a note stale
 
 Each of these is a finding in review:
 
-- **Rationale and history**: why it was built this way, what it replaced, which decision led here.
-- **References to other code by name**: other functions, classes, files, modules. These rot on the first rename.
+- **Decision history**: what the code replaced, which alternatives were weighed, which decision or ticket led here.
+- **References to other code by name**: other functions, classes, files, modules. These rot on the first rename. Endpoint parameter docs may name the model field a parameter maps to.
 - **Inputs and outputs** outside endpoint docstrings: the signature and type hints carry them.
 - **Restating the code**: a comment that repeats the line beneath it.
 
-## Example
+## Examples
+
+```python
+self.doc.write(buffer, fmt="binary")  # ezdxf writes ASCII unless told otherwise.  (constraint: keep)
+self.doc.write(buffer, fmt="binary")  # Switched to binary after the import bug.     (history: stale)
+```
 
 Stale:
 

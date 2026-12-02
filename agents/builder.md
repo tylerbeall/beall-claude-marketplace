@@ -28,7 +28,7 @@ Done when every ticket requirement maps to a plan entry, or when you have a bloc
 
 Build the plan. Generate and run migrations in whatever order the ticket needs. Then run the project's pre-commit hooks on the files you changed (`pre-commit run --files ...`), when the project has a pre-commit config. Leave everything uncommitted.
 
-When the build forces a departure from the plan, update the plan file and say so in your report.
+When the build forces a departure from the plan, update the plan file and say so in your report. Record any departure from a vault standard under **Standards departures** in the plan, with its reason.
 
 ## Phase: FIX
 
@@ -47,4 +47,4 @@ Start your final message with exactly one status line:
 - `STATUS: DONE`: phase complete.
 - `STATUS: QUESTION`: a blocker. Give the conflict, what the ticket/spec says, what the code shows, and the options you see. Make no guess.
 
-Then list: files changed, migrations created/run, decisions you made that the ticket did not dictate, `TEST_WRONG` items, pragmas added, and anything that looked off outside your scope.
+Then list: files changed, migrations created/run, decisions you made that the ticket did not dictate, standards departures, `TEST_WRONG` items, pragmas added, and anything that looked off outside your scope.

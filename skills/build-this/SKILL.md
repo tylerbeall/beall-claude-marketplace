@@ -74,7 +74,7 @@ Done when the targeted tests pass. Stop if they still fail after three fix attem
 2. Start the full test command (with coverage) in the background.
 3. Call the Skill tool for `mattpocock-skills:code-review` with: fixed point `<base>`; "the change is uncommitted: review the working tree with `git diff <base>`"; spec sources: the ticket and spec paths.
 4. When the full run finishes, dispatch in one message: `vault:notes-reviewer`, `vault:test-reviewer`, `vault:final-reviewer`. Give each the ticket, spec, and plan paths, the base, the changed and new files, and the full run's output.
-5. Collect findings. Vault reviewers tag their own. For `code-review`: a Spec-axis gap or a breach of a vault standard is `BLOCKING`; other smells are `ADVISORY`.
+5. Collect findings. Vault reviewers tag their own. For `code-review`: a Spec-axis gap or a breach of a vault standard is `BLOCKING`, unless the plan lists it under **Standards departures**; other smells are `ADVISORY`.
 
 Every round runs all reviewers.
 
@@ -87,7 +87,7 @@ With no blocking findings, go to the report. Otherwise, if this was review round
 Leave everything uncommitted. Report, in this order:
 
 1. **Serious discrepancies**: anything the user must look at: unresolved blocking findings, spec-vs-code tensions, risky migrations.
-2. **Decisions made without the ticket**: from the builder's reports.
+2. **Decisions made without the ticket**, and **standards departures** with their reasons: from the builder's reports.
 3. **Pragmas added**, each with its reason.
 4. **Advisory findings**, including refactor suggestions outside scope.
 5. **Tests**: full run result and coverage.

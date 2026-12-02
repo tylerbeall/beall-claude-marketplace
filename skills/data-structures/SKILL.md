@@ -12,8 +12,7 @@ For every structure you add or substantially rewrite, these standards win over c
 Data that is passed between functions or services, reused, or read in more than one place gets a typed structure with dot-notation access:
 
 - **Ninja `Schema`** at API boundaries (request and response bodies).
-- **`@dataclass`** for internal data: computed results, export records, anything crossing a view-to-template boundary.
-- **Plain class** when the structure carries behaviour (methods that build or modify it) or is a bedrock of its module.
+- **Class** for internal data: computed results, export records, anything crossing a view-to-template boundary, and the bedrock structures of a module. `@dataclass` or plain class are equally fine; `@dataclass` saves boilerplate when the structure is mostly fields.
 - **`str` Enum** for any fixed set of choices.
 
 ## Dicts: the exceptions
