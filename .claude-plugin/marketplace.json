@@ -1,0 +1,16 @@
+{
+  "name": "beall-claude-marketplace",
+  "owner": {
+    "name": "Tyler Beall"
+  },
+  "description": "Tyler Beall's private Claude Code plugins.",
+  "allowCrossMarketplaceDependenciesOn": ["claude-plugins-official"],
+  "plugins": [
+    {
+      "name": "vault",
+      "source": "./",
+      "description": "Python/Django coding standards plus the /discover-this → /build-this ticket workflow.",
+      "category": "engineering"
+    }
+  ]
+}

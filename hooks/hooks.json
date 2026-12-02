@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'vault standards apply to Python in this session. Before writing or reviewing Python, load the matching vault skill: python-functions, django-endpoints, data-structures, code-notes, testing, naming. For code you add or rewrite, these standards win over conflicting patterns in the surrounding code.'"
+          }
+        ]
+      }
+    ]
+  }
+}

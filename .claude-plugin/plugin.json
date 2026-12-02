@@ -1,0 +1,14 @@
+{
+  "name": "vault",
+  "description": "Python/Django coding standards plus the /discover-this → /build-this ticket workflow.",
+  "author": {
+    "name": "Tyler Beall"
+  },
+  "repository": "https://github.com/tylerbeall/beall-claude-marketplace",
+  "dependencies": [
+    {
+      "name": "mattpocock-skills",
+      "marketplace": "claude-plugins-official"
+    }
+  ]
+}
