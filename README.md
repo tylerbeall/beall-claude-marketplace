@@ -19,7 +19,7 @@ See [docs/design.md](docs/design.md).
 
 | Command | What it does |
 | --- | --- |
-| `/discover-this <feature>` | Grill a feature into agreed design, names, and refactor scope |
+| `/discover-this <feature>` | Grill a feature into agreed design, names, testing decisions, and refactor scope |
 | `/build-this <ticket or request>` | Build one ticket (or a one-off request) with builder, test-builder, and reviewers; leaves work uncommitted |
 
 Standards skills (loaded automatically by the agents, and by Claude when writing Python): `python-functions`, `django-endpoints`, `data-structures`, `code-notes`, `testing`, `naming`.
