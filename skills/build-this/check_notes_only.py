@@ -40,26 +40,25 @@ def _run_git(*arguments: str) -> str:
     return subprocess.run(["git", *arguments], capture_output=True, text=True, check=True).stdout
 
 
-def _read_snapshot_file(repo_root: Path, snapshot: str, path: str) -> str | None:
+def _read_snapshot_file(repo_root: Path, snapshot: str, path: str) -> bytes | None:
     """Read a file as it stood in the snapshot, or None when it did not exist there."""
     result = subprocess.run(
         ["git", "-C", str(repo_root), "show", f"{snapshot}:{path}"],
         capture_output=True,
-        text=True,
     )
     return result.stdout if result.returncode == 0 else None
 
 
-def _read_working_file(repo_root: Path, path: str) -> str | None:
+def _read_working_file(repo_root: Path, path: str) -> bytes | None:
     """Read a file from the working tree, or None when it has been deleted."""
     file_path = repo_root / path
-    return file_path.read_text() if file_path.exists() else None
+    return file_path.read_bytes() if file_path.exists() else None
 
 
-def _code_without_notes(path: str, source: str | None) -> str | None:
+def _code_without_notes(path: str, source: bytes | None) -> bytes | str | None:
     """Reduce Python source to its syntax tree without docstrings; other files stay as they are.
 
-    Comments never reach the syntax tree. Source that does not parse stays as raw text,
+    Comments never reach the syntax tree. Source that does not parse stays as raw bytes,
     so any change to it counts as a code change.
     """
     if source is None or not path.endswith(".py"):

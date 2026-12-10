@@ -53,9 +53,9 @@ Keep a **test-run log** for the report: one line per run with the step, the comm
 
 ## Snapshots
 
-A **snapshot** records the working tree as a git tree id without touching the index or the files:
+A **snapshot** records the working tree as a git tree id without touching the index or the files. It starts from a copy of the index, so files that are both tracked and gitignored are included:
 
-`idx=$(mktemp) && rm "$idx" && GIT_INDEX_FILE="$idx" git add -A && GIT_INDEX_FILE="$idx" git write-tree; rm -f "$idx"`
+`idx=$(mktemp) && cp "$(git rev-parse --git-path index)" "$idx" && GIT_INDEX_FILE="$idx" git add -A && GIT_INDEX_FILE="$idx" git write-tree; rm -f "$idx"`
 
 Take a **review snapshot** at the start of every review round (step 5), to check the notes-reviewer's edits, and a **fix snapshot** before every fix (steps 6 and 7), to give reviewers the fix diff (`git diff <fix snapshot>`).
 
